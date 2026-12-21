@@ -122,6 +122,9 @@ export default function ActionsPage({ loaderData }: Route.ComponentProps) {
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--ink-secondary)]">
           {t('actions.description')}
         </p>
+        <p className="mt-4 border-l-2 border-[var(--accent)] pl-3 text-sm font-medium leading-relaxed text-[var(--ink)]">
+          {t('actions.httpsNotice')}
+        </p>
       </header>
 
       {feedback?.kind === 'error' && (

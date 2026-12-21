@@ -156,6 +156,8 @@ const en = {
   'actions.title': 'React Router Route Actions & Cookie State',
   'actions.description':
     'Submits mutations to the route server action via useFetcher without a full page reload, persisting notes inside an HttpOnly cookie created with createCookie("esa_rr_notes").',
+  'actions.httpsNotice':
+    'Use HTTPS on the deployed site. Over HTTP, the server may reject the form if the request and page origins differ.',
   'actions.formHeading': 'Append a Note',
   'actions.authorLabel': 'Author',
   'actions.authorPlaceholder': 'ESA Engineer',
@@ -326,6 +328,8 @@ const zh: Record<MessageKey, string> = {
   'actions.title': 'React Router 路由 Action 与 Cookie 持久化',
   'actions.description':
     '通过 useFetcher 提交数据至服务端路由 action，无需整页刷新即可更新列表，并将笔记写入基于 createCookie("esa_rr_notes") 的 HttpOnly Cookie。',
+  'actions.httpsNotice':
+    '部署后请使用 HTTPS 访问。通过 HTTP 提交时，如果服务端识别的协议与页面不同，表单会被同源校验拦截。',
   'actions.formHeading': '添加一条笔记',
   'actions.authorLabel': '作者',
   'actions.authorPlaceholder': 'ESA 工程师',
