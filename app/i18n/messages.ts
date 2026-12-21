@@ -14,20 +14,22 @@ const en = {
   'nav.api': 'API',
   'nav.actions': 'Actions',
   'footer.left': 'Alibaba Cloud ESA Pages · React Router Hybrid Rendering Reference',
-  'footer.right': 'React Router 8.5 · React 19 · Vite 8 · Zero-Config PCG',
+  'footer.right': 'React Router 8.5 · React 19 · Vite 8 · ESA Pages',
   'common.synchronizing': 'Synchronizing…',
   'common.secondsShort': '{seconds}s',
   'common.open': 'Open →',
   'common.loading': 'Loading…',
 
-  'overview.eyebrowLeft': 'Alibaba Cloud ESA Pages',
-  'overview.eyebrowRight': 'Zero-Config Hybrid Reference',
-  'overview.title': 'React Router 8 Full-Stack Hybrid Rendering Matrix',
+  'overview.eyebrowLeft': 'ESA Pages',
+  'overview.eyebrowRight': 'Hybrid rendering',
+  'hero.routes': 'Explore routes',
+  'hero.ssr': 'Try SSR',
+  'overview.title': 'React Router',
   'overview.description':
-    'Zero-config reference template packaged directly by esa-pcg-cli without any @alicloud-esa/* runtime dependency. Demonstrates build-time SSG prerendering, standard HTTP header-driven ISR with Single Fetch .data co-invalidation, live SSR, React Suspense Streaming, Resource API routes, and Form Actions.',
+    'Trace a route from its loader to the rendered page. Compare prerendering, streaming and form actions.',
   'overview.metaIndexMode': 'Index route: Build-Time Prerendered SSG',
   'overview.metaBuilt': 'Built:',
-  'overview.metaFramework': 'Integration: esa-pcg-cli Zero-Config',
+  'overview.metaFramework': 'ESA Pages · Zero configuration',
   'overview.matrixHeading': 'Rendering Mode Matrix',
   'overview.routesCount': '{count} routes configured',
   'overview.colRoute': 'Route',
@@ -40,7 +42,7 @@ const en = {
     'Prerendered at build time via react-router.config.ts prerender: ["/", "/ssg"] into edge assets/.',
   'overview.route.isr.mode': 'ISR',
   'overview.route.isr.summary':
-    'Standard CDN-Cache-Control + Cache-Tag headers cache HTML and /isr.data in PCG L2 for 10s + 60s SWR.',
+    'Standard CDN-Cache-Control + Cache-Tag headers cache HTML and /isr.data for 10s + 60s SWR.',
   'overview.route.ssr.mode': 'SSR',
   'overview.route.ssr.summary':
     'Dynamic loader executes per request with live headers, query reflection, and loadContext.esa metadata.',
@@ -62,7 +64,7 @@ const en = {
   'ssg.badge': 'SSG · Prerendered',
   'ssg.title': 'Build-Time Static Site Generation',
   'ssg.description':
-    'Declared in react-router.config.ts via prerender: ["/", "/ssg"]. React Router generates static HTML and ssg.data during build, which esa-pcg-cli emits into .pcg/output/assets for edge static delivery.',
+    'The prerender setting in react-router.config.ts tells React Router to generate static HTML and ssg.data at build time. Both files are served directly from the edge.',
   'ssg.builtAt': 'Built At (UTC)',
   'ssg.buildId': 'Build Snapshot ID',
   'ssg.cachePolicy': 'Delivery Layer',
@@ -79,7 +81,7 @@ const en = {
   'isr.badge': 'ISR · Header-Driven',
   'isr.title': 'Incremental Static Regeneration (Standard HTTP Headers)',
   'isr.description':
-    'Zero-config ISR powered by standard HTTP caching headers returned via data(payload, { headers }) and exported headers({ loaderHeaders }). esa-pcg-cli intercepts CDN-Cache-Control and Cache-Tag to cache both /isr HTML and Single Fetch /isr.data in PCG L2.',
+    'The loader sets CDN-Cache-Control and Cache-Tag on the data response. The headers export forwards them to the HTML response, so both /isr and /isr.data can be cached.',
   'isr.cachedSnapshot': 'Cached Snapshot (UTC)',
   'isr.generationId': 'Generation ID',
   'isr.sharedCacheTtl': 'Shared Cache Policy',
@@ -92,7 +94,7 @@ const en = {
   'isr.statusExpired': 'Past {ttl}s fresh TTL ({elapsed}s) — next probe serves STALE and refreshes in background',
   'isr.headersHeading': 'Route Headers & Single Fetch .data Co-Invalidation',
   'isr.headersNote':
-    'Refreshing within 10s serves the cached snapshot (edge L1 or PCG L2 hit). Invalidating tag "isr-demo" or path "/isr" via POST /__esa_revalidate automatically evicts both /isr and its Single Fetch companion /isr.data.',
+    'Refreshing within 10s serves the cached snapshot. Invalidating tag "isr-demo" or path "/isr" via POST /__esa_revalidate automatically evicts both /isr and its Single Fetch companion /isr.data.',
   'isr.inspectorHeading': 'Live Cache Response Headers Inspector',
   'isr.inspectorSubtitle':
     'Sends a same-origin GET request to this route (no-store) and prints live caching headers here and in DevTools Console.',
@@ -184,20 +186,22 @@ const zh: Record<MessageKey, string> = {
   'nav.api': 'API',
   'nav.actions': '表单动作',
   'footer.left': '阿里云 ESA Pages · React Router 混合渲染参考模板',
-  'footer.right': 'React Router 8.5 · React 19 · Vite 8 · Zero-Config PCG',
+  'footer.right': 'React Router 8.5 · React 19 · Vite 8 · ESA Pages',
   'common.synchronizing': '同步中…',
   'common.secondsShort': '{seconds} 秒',
   'common.open': '查看 →',
   'common.loading': '加载中…',
 
-  'overview.eyebrowLeft': '阿里云 ESA Pages',
-  'overview.eyebrowRight': '零配置混合渲染参考模板',
-  'overview.title': 'React Router 8 全栈混合渲染能力矩阵',
+  'overview.eyebrowLeft': 'ESA Pages',
+  'overview.eyebrowRight': '混合渲染',
+  'hero.routes': '浏览路由',
+  'hero.ssr': '体验 SSR',
+  'overview.title': 'React Router',
   'overview.description':
-    '零配置接入参考模板，无需安装任何 @alicloud-esa/* 运行时依赖，直接由 esa-pcg-cli 识别并打包。完整演示构建期 SSG 预渲染、基于标准 HTTP 响应头的 ISR（自动联动失效 Single Fetch .data）、实时 SSR、React Suspense 流式渲染、Resource API 路由与 Route Actions。',
+    '从 loader 到页面渲染，逐条查看预渲染、流式响应和表单操作。',
   'overview.metaIndexMode': '首页模式：构建期 SSG 预渲染',
   'overview.metaBuilt': '构建时间：',
-  'overview.metaFramework': '接入方式：esa-pcg-cli 零配置',
+  'overview.metaFramework': 'ESA Pages · 零配置接入',
   'overview.matrixHeading': '渲染模式路由矩阵',
   'overview.routesCount': '共配置 {count} 个路由',
   'overview.colRoute': '路由路径',
@@ -210,7 +214,7 @@ const zh: Record<MessageKey, string> = {
     '在 react-router.config.ts 中通过 prerender: ["/", "/ssg"] 构建期预渲染至边缘 assets/。',
   'overview.route.isr.mode': 'ISR',
   'overview.route.isr.summary':
-    '通过标准 CDN-Cache-Control + Cache-Tag 响应头在 PCG L2 缓存 HTML 与 /isr.data（10s + 60s SWR）。',
+    '通过标准 CDN-Cache-Control + Cache-Tag 响应头缓存 HTML 与 /isr.data（10s + 60s SWR）。',
   'overview.route.ssr.mode': 'SSR',
   'overview.route.ssr.summary':
     '每次请求动态执行 loader，实时返回请求头、查询参数回显与 loadContext.esa 边缘上下文。',
@@ -231,7 +235,7 @@ const zh: Record<MessageKey, string> = {
   'ssg.badge': 'SSG · 静态预渲染',
   'ssg.title': '构建期静态页面生成',
   'ssg.description':
-    '在 react-router.config.ts 中声明了 prerender: ["/", "/ssg"]。构建期同时产出静态 HTML 与 ssg.data，由 esa-pcg-cli 输出到 .pcg/output/assets 直接从边缘静态层返回。',
+    'React Router 根据 react-router.config.ts 中的 prerender 设置，在构建时生成静态 HTML 和 ssg.data。边缘节点直接返回这两个文件。',
   'ssg.builtAt': '构建时间 (UTC)',
   'ssg.buildId': '构建快照 ID',
   'ssg.cachePolicy': '分发层',
@@ -247,7 +251,7 @@ const zh: Record<MessageKey, string> = {
   'isr.badge': 'ISR · 标准 HTTP 响应头',
   'isr.title': '增量静态再生（标准 HTTP 响应头驱动）',
   'isr.description':
-    '零配置 ISR 直接由标准 HTTP 缓存响应头驱动：loader 通过 data(payload, { headers }) 返回头信息，并由 headers({ loaderHeaders }) 透传至 HTML 响应。esa-pcg-cli 会自动识别 CDN-Cache-Control 与 Cache-Tag，将 /isr HTML 与 /isr.data 同时缓存到 PCG L2。',
+    'loader 在数据响应中设置 CDN-Cache-Control 和 Cache-Tag，路由导出的 headers 函数将它们传给 HTML 响应。这样，/isr 和 /isr.data 都可以缓存。',
   'isr.cachedSnapshot': '缓存快照时间 (UTC)',
   'isr.generationId': '快照生成 ID',
   'isr.sharedCacheTtl': '共享缓存策略',
@@ -260,7 +264,7 @@ const zh: Record<MessageKey, string> = {
   'isr.statusExpired': '已超过 {ttl}s 新鲜期（{elapsed}s）— 下次探测将返回 STALE 并后台异步刷新',
   'isr.headersHeading': '路由响应头配置与 Single Fetch .data 联动失效',
   'isr.headersNote':
-    '10 秒内刷新将命中缓存快照（边缘 L1 或 PCG L2 命中）。通过 POST /__esa_revalidate 按 tag "isr-demo" 或 path "/isr" 失效时，/isr 与伴生 Single Fetch 路由 /isr.data 会同步失效。',
+    '10 秒内刷新将命中缓存快照。通过 POST /__esa_revalidate 按 tag "isr-demo" 或 path "/isr" 失效时，/isr 与伴生 Single Fetch 路由 /isr.data 会同步失效。',
   'isr.inspectorHeading': '实时缓存响应头探测面板',
   'isr.inspectorSubtitle':
     '向当前路由发起同源 GET 请求（no-store），在页面与浏览器 Console 中实时打印缓存相关响应头。',
@@ -276,7 +280,7 @@ const zh: Record<MessageKey, string> = {
   'ssr.badge': 'SSR · 动态渲染',
   'ssr.title': '服务端实时动态渲染',
   'ssr.description':
-    '每次请求都会实时执行路由 loader，返回最新服务端时间戳、查询参数回显、Node 运行时信息以及由 esa-pcg-cli 注入的 loadContext.esa 边缘上下文。',
+    '每次请求都会执行路由 loader，返回当前服务端时间、查询参数、Node.js 运行时信息和 loadContext.esa 中的边缘请求信息。',
   'ssr.renderedAt': '渲染时间 (UTC)',
   'ssr.requestId': '请求追踪 ID',
   'ssr.clientIp': '客户端地址',
